@@ -1,0 +1,155 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: 3.5rem;
+}
+
+@media (min-width: 1024px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 6rem 0 4rem;
+  }
+}
+
+.name {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 4.5vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.role {
+  margin-top: 0.75rem;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+
+.tagline {
+  margin-top: 1rem;
+  max-width: 22rem;
+  color: var(--ink-muted);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.nav {
+  display: none;
+  margin-top: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    display: block;
+  }
+}
+
+.nav ol {
+  list-style: none;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  transition: color 0.2s var(--ease);
+}
+
+.navIndex {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+
+.navRule {
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.25s var(--ease), background-color 0.2s var(--ease);
+}
+
+.nav a:hover,
+.navActive {
+  color: var(--ink) !important;
+}
+
+.nav a:hover .navRule,
+.navActive .navRule {
+  width: 4rem;
+}
+
+.navActive .navRule {
+  background: var(--hl);
+}
+
+.foot {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.docs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.docLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.docLink:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.links a {
+  color: var(--ink-muted);
+  background: linear-gradient(var(--hl), var(--hl)) 0 100% / 0 1px no-repeat;
+  transition: color 0.2s var(--ease), background-size 0.25s var(--ease);
+}
+
+.links a:hover {
+  color: var(--ink);
+  background-size: 100% 1px;
+}
+
+.toggleItem {
+  margin-left: auto;
+}

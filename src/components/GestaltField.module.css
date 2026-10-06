@@ -1,0 +1,37 @@
+.figure {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 13rem;
+  border-radius: 10px;
+  background: var(--paper-raised);
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.caption {
+  font-size: 0.9375rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.figLabel {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-right: 0.35rem;
+}
+
+@media (hover: none) {
+  .hint {
+    display: none;
+  }
+}

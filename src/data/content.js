@@ -1,82 +1,132 @@
-export const GROUND_Y = 88; // percent of viewport height
+// Site content: the high-level story. The full detail lives in the resume and
+// CV PDFs. Wrap a phrase in ==double equals== to highlight it, the same way
+// \hl{} works in the CV.
 
-// x and widthPct are percentages of viewport width (0–100)
-// y is percentage of viewport height (0–100)
-export const PLATFORMS = [
-  { id: 'about',    label: 'ABOUT',    emoji: '🙋', color: '#39ff14', xPct: 6,  y: 66, widthPct: 13 },
-  { id: 'projects', label: 'PROJECTS', emoji: '🚀', color: '#00ffff', xPct: 24, y: 50, widthPct: 16 },
-  { id: 'mycats',   label: 'MY CATS',  emoji: '🐱', color: '#ffaaff', xPct: 44, y: 30, widthPct: 13 },
-  { id: 'contact',  label: 'CONTACT',  emoji: '📬', color: '#b400ff', xPct: 47, y: 62, widthPct: 14 },
-  { id: 'resume',   label: 'RESUME',   emoji: '📄', color: '#ff4488', xPct: 69, y: 46, widthPct: 12 },
-  { id: 'skills',   label: 'SKILLS',   emoji: '⚡', color: '#ff6600', xPct: 86, y: 57, widthPct: 12 },
-];
-
-export const CONTENT = {
-  about: {
-    title: 'ABOUT ME',
-    color: '#39ff14',
-    body: `Hi! I am Mercury and welcome to my FULLY vibe-coded website!`,
-  },
-
-  projects: {
-    title: 'PROJECTS',
-    color: '#00ffff',
-    items: [
-      {
-        name: 'Human-Like-Attention',
-        desc: 'Research @ UBC Vision Group with Prof. Leonid Sigal. VLM gaze + attention.',
-        link: 'https://github.com/maplesyrup-0606/Human-Like-Attention-in-Vision-Language-Models',
-      },
-      {
-        name: 'Hawkeye-OS',
-        desc: 'ROS ecosystem designed for UBC Uncrewed Aircraft Systems.',
-        link: 'https://github.com/ubcuas/Hawkeye-OS',
-      },
-      {
-        name: 'LectureLink',
-        desc: 'NwHacks 2024 — linking students in similar courses. Node.js, Firebase, MongoDB.',
-        link: 'https://github.com/maplesyrup-0606/LectureLink',
-      },
-      {
-        name: 'My Game Manager',
-        desc: 'DataGrip-like frontend with no-code SQL platform. React, TypeScript, PHP, Oracle.',
-        link: 'https://github.com/maplesyrup-0606/MyGameManager',
-      },
-    ],
-  },
-
-  contact: {
-    title: 'CONTACT',
-    color: '#b400ff',
-    items: [
-      { name: 'Email',    url: 'mailto:mercurymcindoe@gmail.com',        label: 'mercurymcindoe@gmail.com' },
-      { name: 'GitHub',   url: 'https://github.com/maplesyrup-0606',     label: 'github.com/maplesyrup-0606' },
-      { name: 'LinkedIn', url: 'https://www.linkedin.com/in/maplesyruphg06/', label: 'linkedin.com/in/mercurymcindoe' },
-      { name: 'Notion',   url: 'https://mercurymcindoe.notion.site',     label: 'mercurymcindoe.notion.site' },
-    ],
-  },
-
-  mycats: {
-    title: 'MY CATS',
-    color: '#ffaaff',
-    cats: [
-      { name: 'Rocket', img: '/rocket.png' },
-      { name: 'Bullet', img: '/bullet.png' },
-    ],
-  },
-
-  resume: {
-    title: 'RESUME',
-    color: '#ff4488',
-  },
-
-  skills: {
-    title: 'SKILLS',
-    color: '#ff6600',
-    groups: [
-      { label: 'Languages',  items: 'Python  C/C++  Java  SQL  Julia' },
-      { label: 'Frameworks', items: 'React  Node.js  PyTorch  Flask  Express' },
-      { label: 'Tools',      items: 'AWS  Docker  Git  MongoDB  Unix/Linux' },
-    ],
+export const PROFILE = {
+  name: 'Mercury Mcindoe',
+  role: 'Software engineer & ML researcher',
+  tagline: 'Computer Engineering at UBC, graduating 2027.',
+  location: 'Vancouver, BC',
+  email: 'mercurymcindoe@gmail.com',
+  links: [
+    { label: 'GitHub', href: 'https://github.com/maplesyrup-0606' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/maplesyruphg06/' },
+    { label: 'Email', href: 'mailto:mercurymcindoe@gmail.com' },
+  ],
+  documents: {
+    resume: { label: 'Resume', href: '/resume.pdf' },
+    cv: { label: 'Academic CV', href: '/cv.pdf' },
   },
 };
+
+export const SECTIONS = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'research', label: 'Research' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'recognition', label: 'Recognition' },
+];
+
+export const HERO = {
+  statement:
+    'I build software that ships, and research ==how machines see==.',
+  now: 'Fine-tuning vision-language models on Gestalt principles at the UBC Vision Group.',
+};
+
+export const ABOUT = {
+  paragraphs: [
+    "I'm a Computer Engineering student at UBC with a minor in Mathematics. I like problems that sit between engineering and research: building systems real people depend on, and asking why models behave the way they do.",
+    "Lately that's meant two internships at Amazon, vision-language research with Prof. Leonid Sigal, running the software team for a wildfire-spotting drone, and building a climbing app that people actually use.",
+  ],
+  offClock: {
+    text: 'In my free time I go bouldering (I know, very stereotypical), snowboarding, and camping (again, stereotypical).',
+    // Photos live in public/life/ and public/cats/: 720x960 (3:4), metadata stripped.
+    activities: [
+      { src: '/life/climbing.jpg', caption: 'Bouldering, kind of', alt: 'Me climbing a pole in a campus atrium' },
+      { src: '/life/snowboarding.jpg', caption: 'Snowboarding', alt: 'Me on a snowboard below snowy rock in fog' },
+      { src: '/life/camping.jpg', caption: 'Camping', alt: 'Me in a camp chair by the water, mountains behind' },
+    ],
+    cats: [
+      { src: '/cats/rocket.jpg', caption: 'Rocket', alt: 'Rocket, a tabby cat, lying on a bed' },
+      { src: '/cats/bullet.jpg', caption: 'Bullet', alt: 'Bullet, a black and white cat, sitting in a box' },
+      { src: '/life/c-and-d.jpg', caption: 'C & D', alt: 'C and D, two fluffy cream and orange cats curled up together' },
+    ],
+    footnote: "Rocket and Bullet are chief morale officers. C and D are my sister's; I catsit them now and then.",
+  },
+};
+
+export const EXPERIENCE = [
+  {
+    dates: '2026',
+    title: 'Software Engineer Intern',
+    org: 'Amazon',
+    team: 'Network Topology Evaluation',
+    summary:
+      'Built a full-stack tool that lets business users and suppliers change shipping policy themselves, with approvals built in, instead of waiting on an engineer.',
+    stack: ['React', 'TypeScript', 'Kotlin'],
+  },
+  {
+    dates: '2025',
+    title: 'Software Engineer Intern',
+    org: 'Amazon',
+    team: 'XDI Disruption Management',
+    summary:
+      "Built an AI voice agent that phones drivers and suppliers to untangle delivery disruptions rule-based automation couldn't, and owned it from infrastructure to monitoring.",
+    stack: ['Bedrock', 'Lex', 'Lambda', 'Kotlin', 'CDK'],
+  },
+  {
+    dates: '2023 – 24',
+    title: 'Teaching Assistant',
+    org: 'UBC Mathematics',
+    team: 'First-year calculus',
+    summary: 'Ran weekly tutorials walking first-year students through problem sets.',
+    stack: [],
+  },
+];
+
+export const RESEARCH = [
+  {
+    dates: '2026 – now',
+    question: 'Do models that perceive like humans reason better?',
+    title: 'Gestalt principles in vision-language models',
+    org: 'UBC Vision Group',
+    summary:
+      'Testing whether teaching VLMs human perceptual grouping, like continuity and closure, makes them better at broader multimodal tasks.',
+    stack: ['PyTorch', 'Qwen3-VL', 'InternVL3'],
+  },
+  {
+    dates: '2025',
+    question: 'Can human gaze teach a model where to look?',
+    title: 'Human-like attention in vision-language models',
+    org: 'UBC Vision Group · NSERC USRA',
+    summary:
+      "Steering LLaVA's attention with maps of where people actually look, to ground its captions in what matters in the image.",
+    stack: ['PyTorch', 'LLaVA', 'CUDA'],
+    link: 'https://github.com/maplesyrup-0606/Human-Like-Attention-in-Vision-Language-Models',
+  },
+];
+
+export const PROJECTS = [
+  {
+    name: 'K2',
+    role: 'Founder',
+    desc: 'A climbing log that pulls the community’s media into one place. Built as a phone-first web app and self-hosted end to end.',
+    stack: ['React', 'Flask', 'Docker'],
+    link: 'https://github.com/maplesyrup-0606/K2',
+  },
+  {
+    name: 'Hawkeye-OS',
+    role: 'Software lead, UBC UAS',
+    desc: 'The brain of an autonomous wildfire-spotting drone. Led the software team, from the onboard autonomy stack to live video for human operators.',
+    stack: ['Python', 'ROS 2', 'WebRTC'],
+    link: 'https://github.com/ubcuas/Hawkeye-OS',
+  },
+];
+
+export const RECOGNITION = [
+  { name: 'NSERC Undergraduate Student Research Award', year: '2025' },
+  { name: 'AML-TN Undergraduate Research Award', year: '2025' },
+  { name: '2nd place, AEAC national drone competition', year: '2025' },
+  { name: 'Trek Excellence Scholarship (top 5%)', year: '2024' },
+  { name: '4.33 / 4.33 GPA', year: 'UBC' },
+];

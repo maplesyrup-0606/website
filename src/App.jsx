@@ -1,85 +1,65 @@
-import { useState, useRef, useCallback, useEffect } from 'react';
-import Background from './components/Background';
-import Ball from './components/Ball';
-import Platforms from './components/Platform';
-import SectionPanel from './components/SectionPanel';
-import HUD from './components/HUD';
-import TouchControls from './components/TouchControls';
-import { useGamePhysics } from './hooks/useGamePhysics';
-import { PLATFORMS } from './data/content';
+import Sidebar from './components/Sidebar';
+import Section from './components/Section';
+import Hero from './components/Hero';
+import About from './components/About';
+import Entry from './components/Entry';
+import Projects from './components/Projects';
+import Recognition from './components/Recognition';
+import Closing from './components/Closing';
+import { useActiveSection } from './hooks/useActiveSection';
+import { EXPERIENCE, PROFILE, RESEARCH, SECTIONS } from './data/content';
 import styles from './App.module.css';
 
+const SECTION_IDS = SECTIONS.map((s) => s.id);
+const { resume, cv } = PROFILE.documents;
+
 export default function App() {
-  const worldRef = useRef(null);
-  const touchRef = useRef({ left: false, right: false, jump: false });
-
-  const [activePlatform, setActivePlatform] = useState(null);
-  const [openSection, setOpenSection]       = useState(null);
-  const [isChaos, setIsChaos]               = useState(false);
-
-  // Live platform positions — written by Platform.jsx every frame, read by physics
-  const platformPosRef = useRef(PLATFORMS.map(p => ({ ...p })));
-
-  const handleLand  = useCallback((id) => setActivePlatform(id), []);
-  const handleLeave = useCallback(() => setActivePlatform(null), []);
-
-  const { ballRef, shadowRef } = useGamePhysics({
-    worldRef,
-    onLand:        handleLand,
-    onLeave:       handleLeave,
-    touchRef,
-    platformPosRef,
-  });
-
-  // Enter key opens panel
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.code === 'Enter' && activePlatform) setOpenSection(activePlatform);
-      if (e.code === 'Escape') setOpenSection(null);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [activePlatform]);
+  const active = useActiveSection(SECTION_IDS);
 
   return (
-    <div className={styles.viewport}>
-      {/* Name header */}
-      <div className={styles.heroTitle}>
-        <span className={styles.name}>MERCURY MCINDOE</span>
-      </div>
+    <div id="top" className={styles.page}>
+      <a href="#main" className={styles.skip}>
+        Skip to content
+      </a>
 
-      {/* Game world */}
-      <div className={styles.worldWrapper}>
-        <div ref={worldRef} className={styles.world}>
-          <Background />
-          <Platforms
-            activePlatform={activePlatform}
-            onOpen={setOpenSection}
-            isChaos={isChaos}
-            platformPosRef={platformPosRef}
-          />
-          <Ball ballRef={ballRef} shadowRef={shadowRef} />
-        </div>
-      </div>
+      <Sidebar active={active} />
 
-      {/* Chaos button */}
-      <button
-        className={`${styles.chaosBtn} ${isChaos ? styles.chaosBtnActive : ''}`}
-        onClick={() => setIsChaos(c => !c)}
-      >
-        {isChaos ? '🌀 CALM' : '🌀 CHAOS'}
-      </button>
+      <main id="main" className={styles.main}>
+        <Hero />
 
-      {/* HUD */}
-      <HUD activePlatform={activePlatform} />
+        <Section id="about" title="About">
+          <About />
+        </Section>
 
-      {/* Mobile touch controls */}
-      <TouchControls touchRef={touchRef} activePlatform={activePlatform} onOpen={setOpenSection} />
+        <Section id="experience" title="Experience" more={{ href: resume.href, text: 'Full detail in the resume' }}>
+          {EXPERIENCE.map((e) => (
+            <Entry key={e.team} {...e} />
+          ))}
+        </Section>
 
-      {/* Section panel */}
-      {openSection && (
-        <SectionPanel sectionId={openSection} onClose={() => setOpenSection(null)} />
-      )}
+        <Section id="research" title="Research" more={{ href: cv.href, text: 'Methods and results in the CV' }}>
+          {RESEARCH.map((r) => (
+            <Entry key={r.title} {...r} />
+          ))}
+        </Section>
+
+        <Section id="projects" title="Projects">
+          <Projects />
+        </Section>
+
+        <Section id="recognition" title="Recognition">
+          <Recognition />
+        </Section>
+
+        <Closing />
+
+        <footer className={styles.footer}>
+          <p>
+            {PROFILE.name} · {PROFILE.location}
+          </p>
+          <p>Set in Crimson Pro and Cabin. Built with React and Vite.</p>
+        </footer>
+      </main>
     </div>
   );
 }
