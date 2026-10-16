@@ -11,7 +11,7 @@ import { EXPERIENCE, PROFILE, RESEARCH, SECTIONS } from './data/content';
 import styles from './App.module.css';
 
 const SECTION_IDS = SECTIONS.map((s) => s.id);
-const { resume, cv } = PROFILE.documents;
+const { resume } = PROFILE.documents;
 
 export default function App() {
   const active = useActiveSection(SECTION_IDS);
@@ -37,7 +37,7 @@ export default function App() {
           ))}
         </Section>
 
-        <Section id="research" title="Research" more={{ href: cv.href, text: 'Methods and results in the CV' }}>
+        <Section id="research" title="Research">
           {RESEARCH.map((r) => (
             <Entry key={r.title} {...r} />
           ))}

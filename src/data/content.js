@@ -30,7 +30,6 @@ export const SECTIONS = [
 export const HERO = {
   statement:
     'I build software that ships, and research ==how machines see==.',
-  now: 'Fine-tuning vision-language models on Gestalt principles at the UBC Vision Group.',
 };
 
 export const ABOUT = {
@@ -102,7 +101,6 @@ export const RESEARCH = [
     summary:
       "Steering LLaVA's attention with maps of where people actually look, to ground its captions in what matters in the image.",
     stack: ['PyTorch', 'LLaVA', 'CUDA'],
-    link: 'https://github.com/maplesyrup-0606/Human-Like-Attention-in-Vision-Language-Models',
   },
 ];
 
