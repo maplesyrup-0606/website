@@ -2,3 +2,13 @@
   color: var(--hl);
   font-weight: 600;
 }
+
+.link {
+  color: var(--ink);
+  background: linear-gradient(var(--hl), var(--hl)) 0 100% / 100% 1.5px no-repeat;
+  transition: color 0.2s var(--ease);
+}
+
+.link:hover {
+  color: var(--hl);
+}

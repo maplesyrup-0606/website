@@ -1,0 +1,158 @@
+.page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 6rem;
+}
+
+@media (min-width: 640px) {
+  .page {
+    padding: 0 2.5rem 6rem;
+  }
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0;
+}
+
+.back {
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: color 0.2s var(--ease);
+}
+
+.back:hover {
+  color: var(--hl);
+}
+
+.main {
+  padding-top: 3rem;
+}
+
+.role {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--hl);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.logo {
+  flex: none;
+  width: clamp(2.75rem, 7vw, 4rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 22%;
+  border: 1px solid var(--rule);
+}
+
+.name {
+  font-family: var(--sans);
+  font-size: clamp(2.5rem, 7vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.lead {
+  margin-top: 1.25rem;
+  font-size: 1.375rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.source {
+  margin-top: 1rem;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: linear-gradient(var(--hl), var(--hl)) 0 100% / 100% 1.5px no-repeat;
+  padding-bottom: 0.1rem;
+  transition: color 0.2s var(--ease);
+}
+
+.source:hover {
+  color: var(--hl);
+}
+
+.shots {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.shot img {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+
+.shot figcaption {
+  margin-top: 0.5rem;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.block {
+  margin-top: 3.5rem;
+}
+
+.heading {
+  position: relative;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.6rem;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: linear-gradient(to right, var(--ink-muted), transparent);
+}
+
+.para + .para {
+  margin-top: 1rem;
+}
+
+.list {
+  display: grid;
+  gap: 0.75rem;
+  padding-left: 1.25rem;
+}
+
+.list li::marker {
+  color: var(--hl);
+}

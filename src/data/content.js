@@ -35,7 +35,7 @@ export const HERO = {
 export const ABOUT = {
   paragraphs: [
     "I'm a Computer Engineering student at UBC with a minor in Mathematics. I like problems that sit between engineering and research: building systems real people depend on, and asking why models behave the way they do.",
-    "Lately that's meant two internships at Amazon, vision-language research with Prof. Leonid Sigal, running the software team for a wildfire-spotting drone, and building a climbing app that people actually use.",
+    "Lately that's meant two internships at Amazon, vision-language research with Prof. Leonid Sigal, leading software at [UBC UAS](https://ubcuas.com/), and building a climbing app that people actually use.",
   ],
   offClock: {
     text: 'In my free time I go bouldering (I know, very stereotypical), snowboarding, and camping (again, stereotypical).',
@@ -55,6 +55,16 @@ export const ABOUT = {
 };
 
 export const EXPERIENCE = [
+  {
+    dates: '2025 – now',
+    title: 'Deep Learning Research Intern',
+    org: 'UBC Vision Group',
+    team: 'Prof. Leonid Sigal · NSERC',
+    summary:
+      'Researching whether human gaze can guide attention in vision-language models, and built the pipeline and evaluation suite to test it. Improved a joint correctness, detail and hallucination score by 10% over LLaVA.',
+    stack: ['PyTorch', 'Hugging Face', 'CUDA'],
+    link: 'https://github.com/maplesyrup-0606/Human-Like-Attention-in-Vision-Language-Models',
+  },
   {
     dates: '2026',
     title: 'Software Engineer Intern',
@@ -104,20 +114,78 @@ export const RESEARCH = [
   },
 ];
 
+// A project with a `slug` gets its own page at /projects/<slug>/, filled from
+// `about`, `highlights` and `screenshots`; its card opens that page. A project
+// without a slug links its card straight to `link`.
+// `logo` (optional) shows beside the title on the project page.
+// To add a screenshot, put the image in public/projects/<slug>/ and list it as
+// { src: '/projects/<slug>/file.png', alt: '...', caption: '...' }.
 export const PROJECTS = [
   {
+    slug: 'k2',
+    logo: '/projects/k2/logo.png',
     name: 'K2',
     role: 'Founder',
     desc: 'A climbing log that pulls the community’s media into one place. Built as a phone-first web app and self-hosted end to end.',
-    stack: ['React', 'Flask', 'Docker'],
+    about: [
+      'K2 is a climbing log for indoor boulderers. You log each climb with a photo, grade, outcome and number of attempts, and every climb from the same day becomes a session, so a profile reads as a history of days at the gym rather than a pile of posts.',
+      'Around that sits the social side: follow other climbers, react and comment, plan gym trips together, and watch your grade pyramid fill in over time. It installs as an app on iOS, Android and desktop, and I run the whole thing myself, from the Flask API to the nginx box it sits behind.',
+    ],
+    highlights: [
+      'Sessions are derived, not stored: one climber’s posts that share a local calendar day, frozen at post time so a timezone change never moves old sessions.',
+      'A session’s hardest send is ranked by V grade, then outcome, then fewest attempts.',
+      'Google, Apple and email sign-in, Web Push notifications, and Instagram story sharing.',
+      'Self-hosted with Docker Compose and served publicly over Tailscale Funnel, with no port forwarding.',
+    ],
+    stack: ['React', 'Flask', 'SQLAlchemy', 'Docker', 'PWA'],
     link: 'https://github.com/maplesyrup-0606/K2',
+    screenshots: [],
   },
   {
     name: 'Hawkeye-OS',
     role: 'Software lead, UBC UAS',
-    desc: 'The brain of an autonomous wildfire-spotting drone. Led the software team, from the onboard autonomy stack to live video for human operators.',
+    desc: 'Onboard software for the UBC UAS drone. As software lead, I led the team from the autonomy stack to live video for human operators.',
     stack: ['Python', 'ROS 2', 'WebRTC'],
     link: 'https://github.com/ubcuas/Hawkeye-OS',
+  },
+  {
+    slug: 'helios',
+    name: 'Helios',
+    role: 'Personal project',
+    desc: 'A macOS workspace for research: Claude Code in your project on one side, a persistent SSH session to the cluster on the other, with git and SLURM jobs at a glance.',
+    about: [
+      'Research work means bouncing between a local checkout, an SSH session on a cluster, a job queue and a pile of notes, usually spread across several desktops. Helios puts each of those research contexts in one window.',
+      'Each context pairs a local terminal, usually Claude Code in the project directory, with an SSH session to a cluster or VM. Git status, SLURM jobs, remote files and notes sit one click away, and switching contexts is a keystroke.',
+    ],
+    highlights: [
+      'Local and remote panes live in tmux, so terminals keep running across context switches and even after Helios quits.',
+      'SSH panes reconnect on their own and share one connection per host, so 2FA is approved once.',
+      'A drawer shows SLURM jobs with live tqdm progress, plus git, remote files and per-context notes.',
+      'Background contexts get a badge when Claude finishes or a terminal rings the bell.',
+    ],
+    stack: ['Swift', 'SwiftUI', 'tmux', 'SSH'],
+    link: 'https://github.com/maplesyrup-0606/helios',
+    screenshots: [],
+  },
+  {
+    slug: 'hogwartz',
+    logo: '/projects/hogwartz/logo.png',
+    name: 'Hogwartz',
+    role: 'Personal project',
+    desc: 'A private reading app that hands me about a dozen AI/ML papers a day, each with a one-line summary, and never shows the same paper twice.',
+    about: [
+      'Keeping up with ML papers is a firehose. Hogwartz turns it into a daily habit: every morning it picks about twelve papers, the hottest on Hugging Face plus the best matches for topics I care about, and gives each a one-line summary.',
+      'It is an iPhone-first web app that runs on my own machine and is reachable only over Tailscale. All the AI runs locally through Ollama, so nothing leaves the box.',
+    ],
+    highlights: [
+      'A pipeline that ingests Hugging Face Daily Papers, embeds papers and tags, and picks the day’s list at 7:00.',
+      'Local models only: nomic-embed-text for matching and Llama 3.2 1B for the one-liners.',
+      'Reading streaks, ratings and a saved list; picked papers are remembered for good, so nothing repeats.',
+      'FastAPI and SQLite behind nginx in Docker Compose, with hot-safe nightly backups.',
+    ],
+    stack: ['React', 'TypeScript', 'FastAPI', 'Ollama', 'Docker'],
+    link: 'https://github.com/maplesyrup-0606/Hogwartz',
+    screenshots: [],
   },
 ];
 
