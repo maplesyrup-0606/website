@@ -27,12 +27,12 @@ export default function App() {
       <main id="main" className={styles.main}>
         <Hero />
 
-        <Section id="projects" title="Projects">
-          <Projects />
-        </Section>
-
         <Section id="about" title="About">
           <About />
+        </Section>
+
+        <Section id="projects" title="Projects">
+          <Projects />
         </Section>
 
         <Section id="experience" title="Experience" more={{ href: resume.href, text: 'Full detail in the resume' }}>

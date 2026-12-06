@@ -20,8 +20,8 @@ export const PROFILE = {
 };
 
 export const SECTIONS = [
-  { id: 'projects', label: 'Projects' },
   { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
   { id: 'research', label: 'Research' },
   { id: 'recognition', label: 'Recognition' },
