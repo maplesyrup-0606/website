@@ -5,7 +5,7 @@
 export const PROFILE = {
   name: 'Mercury Mcindoe',
   role: 'Software engineer & ML researcher',
-  tagline: 'Computer Engineering at UBC, graduating 2027.',
+  tagline: 'Computer Engineering at UBC with a minor in Mathematics, graduating 2027.',
   location: 'Vancouver, BC',
   email: 'mercurymcindoe@gmail.com',
   links: [
@@ -117,7 +117,7 @@ export const RESEARCH = [
 // A project with a `slug` gets its own page at /projects/<slug>/, filled from
 // `about`, `highlights` and `screenshots`; its card opens that page. A project
 // without a slug links its card straight to `link`.
-// `logo` (optional) shows beside the title on the project page.
+// `motivation` is the "Why I built it" paragraph. `logo` (optional) shows beside the title on the project page.
 // To add a screenshot, put the image in public/projects/<slug>/ and list it as
 // { src: '/projects/<slug>/file.png', alt: '...', caption: '...' }.
 export const PROJECTS = [
@@ -127,6 +127,8 @@ export const PROJECTS = [
     name: 'K2',
     role: 'Founder',
     desc: 'A climbing log that pulls the community’s media into one place. Built as a phone-first web app and self-hosted end to end.',
+    motivation:
+      "Our climbing crew was spread across several group chats, and I didn't want to make a separate social media account just for climbing. So I built a self-hosted app, starting with a group of friends, where we can log climbs and plan sessions together in one place.",
     about: [
       'K2 is a climbing log for indoor boulderers. You log each climb with a photo, grade, outcome and number of attempts, and every climb from the same day becomes a session, so a profile reads as a history of days at the gym rather than a pile of posts.',
       'Around that sits the social side: follow other climbers, react and comment, plan gym trips together, and watch your grade pyramid fill in over time. It installs as an app on iOS, Android and desktop, and I run the whole thing myself, from the Flask API to the nginx box it sits behind.',
@@ -142,17 +144,13 @@ export const PROJECTS = [
     screenshots: [],
   },
   {
-    name: 'Hawkeye-OS',
-    role: 'Software lead, UBC UAS',
-    desc: 'Onboard software for the UBC UAS drone. As software lead, I led the team from the autonomy stack to live video for human operators.',
-    stack: ['Python', 'ROS 2', 'WebRTC'],
-    link: 'https://github.com/ubcuas/Hawkeye-OS',
-  },
-  {
     slug: 'helios',
+    logo: '/projects/helios/logo.png',
     name: 'Helios',
     role: 'Personal project',
     desc: 'A macOS workspace for research: Claude Code in your project on one side, a persistent SSH session to the cluster on the other, with git and SLURM jobs at a glance.',
+    motivation:
+      "I kept ending up with several windows per project: Claude Code in one, a terminal on the machine I was working on in another. I built Helios to manage all my projects in one window, then added the SLURM and git views I reach for most.",
     about: [
       'Research work means bouncing between a local checkout, an SSH session on a cluster, a job queue and a pile of notes, usually spread across several desktops. Helios puts each of those research contexts in one window.',
       'Each context pairs a local terminal, usually Claude Code in the project directory, with an SSH session to a cluster or VM. Git status, SLURM jobs, remote files and notes sit one click away, and switching contexts is a keystroke.',
@@ -173,6 +171,8 @@ export const PROJECTS = [
     name: 'Hogwartz',
     role: 'Personal project',
     desc: 'A private reading app that hands me about a dozen AI/ML papers a day, each with a one-line summary, and never shows the same paper twice.',
+    motivation:
+      "Mostly to make myself actually read papers in the areas I care about, a few every day instead of a pile I never get to.",
     about: [
       'Keeping up with ML papers is a firehose. Hogwartz turns it into a daily habit: every morning it picks about twelve papers, the hottest on Hugging Face plus the best matches for topics I care about, and gives each a one-line summary.',
       'It is an iPhone-first web app that runs on my own machine and is reachable only over Tailscale. All the AI runs locally through Ollama, so nothing leaves the box.',
@@ -186,6 +186,13 @@ export const PROJECTS = [
     stack: ['React', 'TypeScript', 'FastAPI', 'Ollama', 'Docker'],
     link: 'https://github.com/maplesyrup-0606/Hogwartz',
     screenshots: [],
+  },
+  {
+    name: 'Hawkeye-OS',
+    role: 'Software lead, UBC UAS',
+    desc: 'Onboard software for the UBC UAS drone. As software lead, I led the team from the autonomy stack to live video for human operators.',
+    stack: ['Python', 'ROS 2', 'WebRTC'],
+    link: 'https://github.com/ubcuas/Hawkeye-OS',
   },
 ];
 

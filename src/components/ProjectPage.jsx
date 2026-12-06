@@ -26,7 +26,7 @@ export default function ProjectPage({ project }) {
 }
 
 function Body({ project }) {
-  const { name, role, logo, desc, about = [], highlights = [], stack, link, screenshots = [] } = project;
+  const { name, role, logo, desc, motivation, about = [], highlights = [], stack, link, screenshots = [] } = project;
 
   return (
     <main className={styles.main}>
@@ -53,6 +53,13 @@ function Body({ project }) {
               {s.caption && <figcaption>{s.caption}</figcaption>}
             </figure>
           ))}
+        </section>
+      )}
+
+      {motivation && (
+        <section className={styles.block} aria-labelledby="why-title">
+          <h2 id="why-title" className={styles.heading}>Why I built it</h2>
+          <p className={styles.para}>{motivation}</p>
         </section>
       )}
 
