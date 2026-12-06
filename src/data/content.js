@@ -190,6 +190,8 @@ export const PROJECTS = [
 ];
 
 export const RECOGNITION = [
+  { name: 'Martin Sikes Memorial Service Award in Electrical and Computer Engineering', year: '2026' },
+  { name: 'Novarc Technologies Award in Engineering', year: '2026' },
   { name: 'NSERC Undergraduate Student Research Award', year: '2025' },
   { name: 'AML-TN Undergraduate Research Award', year: '2025' },
   { name: '2nd place, AEAC national drone competition', year: '2025' },

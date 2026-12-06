@@ -1,0 +1,20 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Stretch React Bits' card to the whole viewport. */
+.overlay .pixels {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  border-radius: 0;
+}
+
+.fill {
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+}

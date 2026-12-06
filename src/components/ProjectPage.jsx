@@ -13,7 +13,7 @@ export default function ProjectPage({ project }) {
   return (
     <div className={styles.page}>
       <header className={styles.top}>
-        <a href="/#projects" className={styles.back}>
+        <a href="/#projects" className={styles.back} data-pixel-nav="">
           <span aria-hidden="true">← </span>
           {PROFILE.name}
         </a>

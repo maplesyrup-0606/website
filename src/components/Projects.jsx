@@ -12,7 +12,7 @@ export default function Projects() {
           <a
             key={p.name}
             href={internal ? `/projects/${p.slug}/` : p.link}
-            {...(internal ? {} : { target: '_blank', rel: 'noreferrer' })}
+            {...(internal ? { 'data-pixel-nav': '' } : { target: '_blank', rel: 'noreferrer' })}
             className={styles.card}
           >
             <div className={styles.cardHead}>

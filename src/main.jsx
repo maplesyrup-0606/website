@@ -4,6 +4,7 @@ import './index.css'
 import App from './App.jsx'
 import Transcript from './components/Transcript.jsx'
 import ProjectPage from './components/ProjectPage.jsx'
+import PageTransition from './components/PageTransition.jsx'
 import { PROJECTS } from './data/content'
 
 const path = window.location.pathname.replace(/\/+$/, '')
@@ -19,4 +20,9 @@ if (path === '/unofficial-transcript') {
   page = <App />
 }
 
-createRoot(document.getElementById('root')).render(<StrictMode>{page}</StrictMode>)
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    {page}
+    <PageTransition />
+  </StrictMode>,
+)
