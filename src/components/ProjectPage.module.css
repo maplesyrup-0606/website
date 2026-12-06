@@ -108,6 +108,20 @@
   display: grid;
   gap: 1.5rem;
   margin-top: 3rem;
+  /* Break out of the text column so detailed screenshots stay legible. */
+  position: relative;
+  left: 50%;
+  width: min(72rem, calc(100vw - 2.5rem));
+  transform: translateX(-50%);
+}
+
+.zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
 }
 
 .shot img {
@@ -115,8 +129,14 @@
   height: auto;
 }
 
+.hint {
+  color: var(--ink-muted);
+  opacity: 0.8;
+}
+
 .shot figcaption {
-  margin-top: 0.5rem;
+  max-width: 48rem;
+  margin: 0.5rem auto 0;
   font-family: var(--sans);
   font-size: 0.8125rem;
   color: var(--ink-muted);

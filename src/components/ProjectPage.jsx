@@ -1,4 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import Lightbox from 'yet-another-react-lightbox';
+import Zoom from 'yet-another-react-lightbox/plugins/zoom';
+import 'yet-another-react-lightbox/styles.css';
 import { PROFILE } from '../data/content';
 import Tags from './Tags';
 import ThemeToggle from './ThemeToggle';
@@ -26,6 +29,7 @@ export default function ProjectPage({ project }) {
 }
 
 function Body({ project }) {
+  const [open, setOpen] = useState(-1);
   const { name, role, logo, desc, motivation, about = [], highlights = [], stack, link, site, screenshots = [] } = project;
 
   return (
@@ -55,12 +59,28 @@ function Body({ project }) {
 
       {screenshots.length > 0 && (
         <section className={styles.shots} aria-label="Screenshots">
-          {screenshots.map((s) => (
+          {screenshots.map((s, i) => (
             <figure key={s.src} className={styles.shot}>
-              <img src={s.src} alt={s.alt} loading="lazy" />
-              {s.caption && <figcaption>{s.caption}</figcaption>}
+              <button type="button" className={styles.zoom} onClick={() => setOpen(i)} aria-label={`Enlarge: ${s.alt}`}>
+                <img src={s.src} alt={s.alt} loading="lazy" />
+              </button>
+              {s.caption && (
+                <figcaption>
+                  {s.caption} <span className={styles.hint}>Click to enlarge.</span>
+                </figcaption>
+              )}
             </figure>
           ))}
+          <Lightbox
+            open={open >= 0}
+            index={Math.max(open, 0)}
+            close={() => setOpen(-1)}
+            slides={screenshots.map((s) => ({ src: s.src, alt: s.alt }))}
+            plugins={[Zoom]}
+            zoom={{ maxZoomPixelRatio: 2, scrollToZoom: true }}
+            carousel={{ finite: true }}
+            render={screenshots.length < 2 ? { buttonPrev: () => null, buttonNext: () => null } : undefined}
+          />
         </section>
       )}
 
