@@ -83,6 +83,12 @@
   margin-top: 0.5rem;
 }
 
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
 .source {
   margin-top: 1rem;
   font-family: var(--sans);
@@ -106,8 +112,7 @@
 
 .shot img {
   width: 100%;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
+  height: auto;
 }
 
 .shot figcaption {

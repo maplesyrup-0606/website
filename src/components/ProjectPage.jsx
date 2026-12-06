@@ -26,7 +26,7 @@ export default function ProjectPage({ project }) {
 }
 
 function Body({ project }) {
-  const { name, role, logo, desc, motivation, about = [], highlights = [], stack, link, screenshots = [] } = project;
+  const { name, role, logo, desc, motivation, about = [], highlights = [], stack, link, site, screenshots = [] } = project;
 
   return (
     <main className={styles.main}>
@@ -38,11 +38,19 @@ function Body({ project }) {
       <p className={styles.lead}>{desc}</p>
       <div className={styles.meta}>
         <Tags items={stack} />
-        {link && (
-          <a href={link} target="_blank" rel="noreferrer" className={styles.source}>
-            View on GitHub<span aria-hidden="true"> ↗</span>
-          </a>
-        )}
+        <div className={styles.links}>
+          {site && (
+            <a href={site} target="_blank" rel="noreferrer" className={styles.source}>
+              {new URL(site).hostname}
+              <span aria-hidden="true"> ↗</span>
+            </a>
+          )}
+          {link && (
+            <a href={link} target="_blank" rel="noreferrer" className={styles.source}>
+              View on GitHub<span aria-hidden="true"> ↗</span>
+            </a>
+          )}
+        </div>
       </div>
 
       {screenshots.length > 0 && (

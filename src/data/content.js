@@ -117,7 +117,7 @@ export const RESEARCH = [
 // A project with a `slug` gets its own page at /projects/<slug>/, filled from
 // `about`, `highlights` and `screenshots`; its card opens that page. A project
 // without a slug links its card straight to `link`.
-// `motivation` is the "Why I built it" paragraph. `logo` (optional) shows beside the title on the project page.
+// `site` (optional) links to the live app. `motivation` is the "Why I built it" paragraph. `logo` (optional) shows beside the title on the project page.
 // To add a screenshot, put the image in public/projects/<slug>/ and list it as
 // { src: '/projects/<slug>/file.png', alt: '...', caption: '...' }.
 export const PROJECTS = [
@@ -134,13 +134,15 @@ export const PROJECTS = [
       'Around that sits the social side: follow other climbers, react and comment, plan gym trips together, and watch your grade pyramid fill in over time. It installs as an app on iOS, Android and desktop, and I run the whole thing myself, from the Flask API to the nginx box it sits behind.',
     ],
     highlights: [
-      'Sessions are derived, not stored: one climber’s posts that share a local calendar day, frozen at post time so a timezone change never moves old sessions.',
-      'A session’s hardest send is ranked by V grade, then outcome, then fewest attempts.',
-      'Google, Apple and email sign-in, Web Push notifications, and Instagram story sharing.',
-      'Self-hosted with Docker Compose and served publicly over Tailscale Funnel, with no port forwarding.',
+      'Grew from a group of friends to 100+ climbers.',
+      'Logging a climb takes seconds: snap a photo, pick the grade and outcome, done. Each day at the gym becomes a session you can look back on.',
+      'Grade pyramids and stats show how your climbing is progressing over time.',
+      'Plan gym trips together, react and comment on each other’s sends, and get notified when friends post.',
+      'Installs like an app on any phone, and runs on my own hardware at no cloud cost.',
     ],
     stack: ['React', 'Flask', 'SQLAlchemy', 'Docker', 'PWA'],
     link: 'https://github.com/maplesyrup-0606/K2',
+    site: 'https://k2bouldering.com',
     screenshots: [],
   },
   {
@@ -156,14 +158,21 @@ export const PROJECTS = [
       'Each context pairs a local terminal, usually Claude Code in the project directory, with an SSH session to a cluster or VM. Git status, SLURM jobs, remote files and notes sit one click away, and switching contexts is a keystroke.',
     ],
     highlights: [
-      'Local and remote panes live in tmux, so terminals keep running across context switches and even after Helios quits.',
-      'SSH panes reconnect on their own and share one connection per host, so 2FA is approved once.',
-      'A drawer shows SLURM jobs with live tqdm progress, plus git, remote files and per-context notes.',
-      'Background contexts get a badge when Claude finishes or a terminal rings the bell.',
+      "Every project in one window: Claude Code on the left, the cluster on the right, and ⌘1–⌘9 to jump between them.",
+      "Nothing gets lost when you switch: terminals keep running in the background, even after Helios quits.",
+      "SLURM jobs show up with live training progress, next to git status, remote files and notes for each project.",
+      "SSH reconnects on its own and 2FA is approved once per cluster, not once per window.",
+      "A badge tells you when Claude finishes in a project you're not looking at.",
     ],
     stack: ['Swift', 'SwiftUI', 'tmux', 'SSH'],
     link: 'https://github.com/maplesyrup-0606/helios',
-    screenshots: [],
+    screenshots: [
+      {
+        src: '/projects/helios/screenshot.png',
+        alt: 'Helios window: a sidebar of research contexts, Claude Code and an SSH session side by side, and a drawer listing SLURM jobs with progress bars',
+        caption: 'One context: Claude Code locally, an SSH session on the cluster, and SLURM jobs with live progress below.',
+      },
+    ],
   },
   {
     slug: 'hogwartz',
@@ -178,10 +187,11 @@ export const PROJECTS = [
       'It is an iPhone-first web app that runs on my own machine and is reachable only over Tailscale. All the AI runs locally through Ollama, so nothing leaves the box.',
     ],
     highlights: [
-      'A pipeline that ingests Hugging Face Daily Papers, embeds papers and tags, and picks the day’s list at 7:00.',
-      'Local models only: nomic-embed-text for matching and Llama 3.2 1B for the one-liners.',
-      'Reading streaks, ratings and a saved list; picked papers are remembered for good, so nothing repeats.',
-      'FastAPI and SQLite behind nginx in Docker Compose, with hot-safe nightly backups.',
+      "Every morning, about a dozen papers: the most talked-about on Hugging Face plus the best matches for my topics.",
+      "Each paper comes with a one-line summary, so I can decide in seconds what's worth reading.",
+      "A paper is never shown twice, and anything older than yesterday drops off, so the list stays finishable.",
+      "Reading streaks, ratings and a saved list keep the habit going.",
+      "All the AI runs on my own machine, so there are no API costs and nothing leaves home.",
     ],
     stack: ['React', 'TypeScript', 'FastAPI', 'Ollama', 'Docker'],
     link: 'https://github.com/maplesyrup-0606/Hogwartz',
