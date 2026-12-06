@@ -27,6 +27,10 @@ export default function App() {
       <main id="main" className={styles.main}>
         <Hero />
 
+        <Section id="projects" title="Projects">
+          <Projects />
+        </Section>
+
         <Section id="about" title="About">
           <About />
         </Section>
@@ -41,10 +45,6 @@ export default function App() {
           {RESEARCH.map((r) => (
             <Entry key={r.title} {...r} />
           ))}
-        </Section>
-
-        <Section id="projects" title="Projects">
-          <Projects />
         </Section>
 
         <Section id="recognition" title="Recognition">

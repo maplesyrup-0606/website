@@ -115,6 +115,26 @@
   transform: translateX(-50%);
 }
 
+.phones {
+  width: min(60rem, calc(100vw - 2.5rem));
+  align-items: start;
+}
+
+@media (min-width: 640px) {
+  .phones {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.phones img {
+  border: 1px solid var(--rule);
+  border-radius: 1.5rem;
+}
+
+.phones figcaption {
+  text-align: center;
+}
+
 .zoom {
   display: block;
   width: 100%;

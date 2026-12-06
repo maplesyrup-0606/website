@@ -30,7 +30,7 @@ export default function ProjectPage({ project }) {
 
 function Body({ project }) {
   const [open, setOpen] = useState(-1);
-  const { name, role, logo, desc, motivation, about = [], highlights = [], stack, link, site, screenshots = [] } = project;
+  const { name, role, logo, desc, motivation, about = [], highlights = [], stack, link, site, device, screenshots = [] } = project;
 
   return (
     <main className={styles.main}>
@@ -58,7 +58,7 @@ function Body({ project }) {
       </div>
 
       {screenshots.length > 0 && (
-        <section className={styles.shots} aria-label="Screenshots">
+        <section className={`${styles.shots} ${device === 'phone' ? styles.phones : ''}`} aria-label="Screenshots">
           {screenshots.map((s, i) => (
             <figure key={s.src} className={styles.shot}>
               <button type="button" className={styles.zoom} onClick={() => setOpen(i)} aria-label={`Enlarge: ${s.alt}`}>

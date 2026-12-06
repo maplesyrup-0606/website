@@ -20,10 +20,10 @@ export const PROFILE = {
 };
 
 export const SECTIONS = [
+  { id: 'projects', label: 'Projects' },
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'research', label: 'Research' },
-  { id: 'projects', label: 'Projects' },
   { id: 'recognition', label: 'Recognition' },
 ];
 
@@ -117,7 +117,7 @@ export const RESEARCH = [
 // A project with a `slug` gets its own page at /projects/<slug>/, filled from
 // `about`, `highlights` and `screenshots`; its card opens that page. A project
 // without a slug links its card straight to `link`.
-// `site` (optional) links to the live app. `motivation` is the "Why I built it" paragraph. `logo` (optional) shows beside the title on the project page.
+// `device: 'phone'` lays screenshots out side by side. `site` (optional) links to the live app. `motivation` is the "Why I built it" paragraph. `logo` (optional) shows beside the title on the project page.
 // To add a screenshot, put the image in public/projects/<slug>/ and list it as
 // { src: '/projects/<slug>/file.png', alt: '...', caption: '...' }.
 export const PROJECTS = [
@@ -143,7 +143,24 @@ export const PROJECTS = [
     stack: ['React', 'Flask', 'SQLAlchemy', 'Docker', 'PWA'],
     link: 'https://github.com/maplesyrup-0606/K2',
     site: 'https://k2bouldering.com',
-    screenshots: [],
+    device: 'phone',
+    screenshots: [
+      {
+        src: "/projects/k2/feed.webp",
+        alt: "K2 home feed showing a friend's session card: a V4 flash at Bouldering Project, with thumbnails of the day's seven sends",
+        caption: "The feed: each card is one climber's day at the gym.",
+      },
+      {
+        src: "/projects/k2/profile.webp",
+        alt: "K2 profile with a grid of session tiles, each showing the hardest grade, date and gym",
+        caption: "A profile: one tile per session.",
+      },
+      {
+        src: "/projects/k2/progress.webp",
+        alt: "K2 Progress tab with totals for sessions, sends and flashes, and bars of sends per V grade",
+        caption: "Progress: totals and sends by grade.",
+      },
+    ],
   },
   {
     slug: 'helios',
@@ -190,12 +207,29 @@ export const PROJECTS = [
       "Every morning, about a dozen papers: the most talked-about on Hugging Face plus the best matches for my topics.",
       "Each paper comes with a one-line summary, so I can decide in seconds what's worth reading.",
       "A paper is never shown twice, and anything older than yesterday drops off, so the list stays finishable.",
-      "Reading streaks, ratings and a saved list keep the habit going.",
+      "Rating papers shapes future picks, and streaks and a saved list keep the habit going.",
       "All the AI runs on my own machine, so there are no API costs and nothing leaves home.",
     ],
     stack: ['React', 'TypeScript', 'FastAPI', 'Ollama', 'Docker'],
     link: 'https://github.com/maplesyrup-0606/Hogwartz',
-    screenshots: [],
+    device: 'phone',
+    screenshots: [
+      {
+        src: "/projects/hogwartz/today.webp",
+        alt: "Hogwartz Today screen listing the day's papers, each with authors, title, a one-line summary and topic tags",
+        caption: "Today: the day's picks, each with a one-line summary.",
+      },
+      {
+        src: "/projects/hogwartz/saved.webp",
+        alt: "Hogwartz Saved screen listing papers marked read with star ratings",
+        caption: "Saved: papers to keep, with ratings.",
+      },
+      {
+        src: "/projects/hogwartz/progress.webp",
+        alt: "Hogwartz Progress screen with a day-streak ring, a daily goal and a box to log a paper read elsewhere",
+        caption: "Progress: streaks and a daily or weekly goal.",
+      },
+    ],
   },
   {
     name: 'Hawkeye-OS',
