@@ -61,7 +61,7 @@ export const EXPERIENCE = [
     org: 'UBC Vision Group',
     team: 'Prof. Leonid Sigal · NSERC',
     summary:
-      'Researching whether human gaze can guide attention in vision-language models, and built the pipeline and evaluation suite to test it. Improved a joint correctness, detail and hallucination score by 10% over LLaVA.',
+      'Research on how vision-language models see and reason, from attention and grounding to human perception.',
     stack: ['PyTorch', 'Hugging Face', 'CUDA'],
     link: 'https://github.com/maplesyrup-0606/Human-Like-Attention-in-Vision-Language-Models',
   },
